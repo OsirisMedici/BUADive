@@ -73,7 +73,7 @@ fn topic(input: &SteerEvent) -> Option<Topic> {
             "scroll" | "scrolling" | "page" | "rul" | "siden" | "side" => Topic::Scroll,
             "to" if i == 0 || !matches!(words[i - 1], "skrivebord" | "arbejdsområde") => continue,
             "en" if words.get(i + 1) == Some(&"fane") => continue,
-            "skydive" | "bua" | "dive" | "buadive" | "hey" | "please" | "can" | "could"
+            "rook" | "skydive" | "bua" | "dive" | "buadive" | "hey" | "please" | "can" | "could"
             | "would" | "you" | "i" | "like" | "me" | "the" | "a" | "this" | "my" | "on"
             | "that" | "is" | "in" | "of" | "by" | "from" | "for" | "over" | "there" | "switch"
             | "go" | "take" | "jump" | "show" | "open" | "bring" | "pull" | "get" | "put"

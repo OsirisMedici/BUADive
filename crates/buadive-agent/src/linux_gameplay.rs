@@ -26,6 +26,10 @@ pub fn blocks_requested(input: &SteerEvent) -> bool {
         .to_lowercase();
     let mut goal = text.trim();
     for prefix in [
+        "hey rook, ",
+        "hey rook ",
+        "rook, ",
+        "rook ",
         "hey dive, ",
         "hey dive ",
         "dive, ",
@@ -325,7 +329,7 @@ mod tests {
     fn only_a_full_play_request_enables_autonomous_moves() {
         for s in [
             "Go play some Tetris.",
-            "Hey Dive, play some Tetros.",
+            "Hey Rook, play some Tetros.",
             "play tetris until I say stop",
             "Spil Tetris",
         ] {

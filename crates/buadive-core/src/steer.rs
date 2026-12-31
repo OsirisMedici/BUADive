@@ -438,7 +438,7 @@ pub fn pointing_question(request: &str) -> bool {
     // Dictating a question into another app must not turn the dictation
     // into a request to inspect whatever the user happens to be pointing at.
     let mut words = normalized.as_str();
-    while let Some(rest) = ["yo ", "hey dive ", "hey ", "dive ", "ok ", "okay ", "so ",
+    while let Some(rest) = ["yo ", "hey ", "rook ", "dive ", "ok ", "okay ", "so ",
         "can you ", "could you ", "please ", "tell me ", "show me ", "actually "]
         .iter().find_map(|prefix| words.strip_prefix(prefix))
     {
@@ -771,6 +771,7 @@ fn casual_pointing_and_unrelated_requests() {
         "Explain this warning",
         "Could you please tell me what this is?",
         "Hey Dive, what am I hovering over?",
+        "Hey Rook, what am I hovering over?",
     ] {
         assert!(pointing_question(text), "{text}");
     }
