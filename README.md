@@ -19,3 +19,5 @@ Use the `rook` branch. The Rust package and build binary names stay compatible w
 - Build with `cargo build --locked -p buadive-app`.
 - Test with `cargo test --locked --workspace`.
 - Render a sample window with `target/debug/buadive snap --tab home --out rook.png`.
+
+[Read the ten proposed improvements](docs/rook-priorities.md).
