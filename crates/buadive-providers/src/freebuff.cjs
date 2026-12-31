@@ -6,7 +6,7 @@ const path = require('node:path')
 async function plan(Client, request, cwd) {
   const agent = {
     id: 'bua-planner',
-    displayName: 'BUA Dive planner',
+    displayName: 'Rook planner',
     model: request.model,
     systemPrompt: request.system,
     toolNames: [],

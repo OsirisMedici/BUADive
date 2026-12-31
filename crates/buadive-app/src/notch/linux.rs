@@ -55,11 +55,11 @@ pub(super) fn run_notch_window(shared: Arc<NotchShared>) -> Result<()> {
     let (open_companion, quit) = (Arc::clone(&shared.open_companion), Arc::clone(&shared.quit));
     let lang = shared.config.read().ui_language;
     let logo = include_bytes!(concat!(env!("OUT_DIR"), "/logo.rgba")).to_vec();
-    let spec = TraySpec::new("buadive", "BUA Dive", TrayIcon::rgba(256, 256, logo))
-        .tooltip(tr(lang, "BUA Dive · Click to toggle the mic · Right-click to open or quit"))
+    let spec = TraySpec::new("rook", "Rook", TrayIcon::rgba(256, 256, logo))
+        .tooltip(tr(lang, "Rook · Click to toggle the mic · Right-click to open or quit"))
         .menu(vec![
-            TrayItem::action(TrayCommand::Open.id().to_string(), tr(lang, "Open BUA Dive")),
-            TrayItem::action(TrayCommand::Quit.id().to_string(), tr(lang, "Quit BUA Dive")),
+            TrayItem::action(TrayCommand::Open.id().to_string(), tr(lang, "Open Rook")),
+            TrayItem::action(TrayCommand::Quit.id().to_string(), tr(lang, "Quit Rook")),
         ]);
     let tray = Tray::new(spec, move |event| match event {
         TrayEvent::Activate { .. } => send(Input::Toggle),
@@ -75,7 +75,7 @@ pub(super) fn run_notch_window(shared: Arc<NotchShared>) -> Result<()> {
     }
     TRAY_READY.store(tray.is_ok(), Ordering::Release);
 
-    let panel = Panel::spawn("BUADive Dynamic Notch", true, |line| {
+    let panel = Panel::spawn("Rook Dynamic Notch", true, |line| {
         let mut words = line.split_whitespace();
         let kind = words.next().unwrap_or_default();
         let mut num = || {

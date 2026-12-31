@@ -23,7 +23,7 @@ use tokio::io::AsyncWriteExt;
 const RANGE_WORKERS: usize = 6;
 const RANGE_THRESHOLD: u64 = 8 * 1024 * 1024;
 const SLICE_MAX_ATTEMPTS: usize = 3;
-const USER_AGENT: &str = concat!("BUADive/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("Rook/", env!("CARGO_PKG_VERSION"));
 
 type PinnedFile = (&'static str, &'static str, u64, &'static str);
 #[cfg(windows)]
@@ -542,7 +542,7 @@ pub async fn download_reflex(progress: impl FnMut(u8) + Send) -> Result<PathBuf>
 }
 
 /// One-click SHA-256-verified installer for `OmniJev/OneJev-0.8B` (GGUF Q4_K_M + vision mmproj)
-/// into `%LOCALAPPDATA%\BUADive-Computer\onejev-pack\`. Skips files already on disk with matching hash.
+/// into `%LOCALAPPDATA%\Rook\onejev-pack\`. Skips files already on disk with matching hash.
 pub async fn download_onejev(progress: impl FnMut(u8) + Send) -> Result<PathBuf> {
     let dir = buadive_providers::onejev_pack_dir()
         .context("Missing local application folder for onejev-pack")?;
@@ -591,7 +591,7 @@ pub async fn migrate_legacy_vision_pack_if_current() -> Result<bool> {
 }
 
 /// One-click SHA-256-verified installer for unified `Dive-Vision-0.8B v2.5` (GGUF Q4_K_M + mmproj + GBNF)
-/// into `%LOCALAPPDATA%\BUADive-Computer\vision-pack\`. Migrates verified v2.5 legacy files in place
+/// into `%LOCALAPPDATA%\Rook\vision-pack\`. Migrates verified v2.5 legacy files in place
 /// and removes obsolete `v1` files after upgrading so disk space is reclaimed cleanly.
 pub async fn download_dive_vision(progress: impl FnMut(u8) + Send) -> Result<PathBuf> {
     let dir = buadive_providers::vision_pack_dir()
@@ -633,12 +633,12 @@ const REQUIRED: [&str; 6] = [TRANSCRIBE_LIB, ONNX_LIB, "libggml.dylib", "libggml
 
 pub fn folder() -> Result<PathBuf> {
     Ok(buadive_core::paths::local_data_root().context("Missing local application folder")?
-        .join("BUADive-Computer").join("voice-0.6"))
+        .join("Rook").join("voice-0.6"))
 }
 
 pub fn models_folder() -> Result<PathBuf> {
     Ok(buadive_core::paths::local_data_root().context("Missing local application folder")?
-        .join("BUADive-Computer").join("models"))
+        .join("Rook").join("models"))
 }
 
 pub fn configure(cfg: &mut VoiceConfig, dir: &Path, model: SpeechModel) {

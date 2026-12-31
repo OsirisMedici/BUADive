@@ -499,6 +499,8 @@ const APP_CMD_PHRASES: &[(&str, AppCommand)] = &[
     ("显示灵动岛", AppCommand::ShowNotch),
     ("打开灵动岛", AppCommand::ShowNotch),
     ("展开灵动岛", AppCommand::ShowNotch),
+    ("打开rook", AppCommand::OpenWindow),
+    ("显示rook", AppCommand::OpenWindow),
     ("打开buadive", AppCommand::OpenWindow),
     ("显示buadive", AppCommand::OpenWindow),
     ("打开主窗口", AppCommand::OpenWindow),

@@ -1,9 +1,9 @@
-//! macOS access that BUA Dive needs, with ways to fix what is missing.
+//! macOS access that Rook needs, with ways to fix what is missing.
 use super::super::*;
 use std::process::Command;
 
 /// Matches `CFBundleIdentifier` in `scripts/Info.plist`.
-const BUNDLE_ID: &str = "com.buadive.app";
+const BUNDLE_ID: &str = "com.osirismedici.rook";
 
 #[derive(Clone, Copy, PartialEq)]
 enum Access {
@@ -136,15 +136,15 @@ pub(super) fn permission_settings(s: &CompanionState, k: &Kit, stack: bool) -> E
     let lang = s.lang();
     let p = s.permissions;
     let summary = tr(lang, match p.missing() {
-        0 => "BUA Dive has the access it needs to control this Mac.",
+        0 => "Rook has the access it needs to control this Mac.",
         1 => "One required permission is missing.",
         _ => "Two required permissions are missing.",
     });
     let any_off = [p.screen, p.accessibility, p.microphone].contains(&Access::Off);
     let help = tr(lang, if p.bundled {
-        "Turn on BUA Dive in System Settings, then quit and reopen it. If it is already on there, that access may belong to an older build. Press Reset, reopen BUA Dive and allow access again."
+        "Turn on Rook in System Settings, then quit and reopen it. If it is already on there, that access may belong to an older build. Press Reset, reopen Rook and allow access again."
     } else {
-        "Turn on the terminal that runs BUA Dive in System Settings, then restart that terminal."
+        "Turn on the terminal that runs Rook in System Settings, then restart that terminal."
     });
     section_card(tr(lang, "Permissions"), col().w_full().gap(10.)
         .child(field_label(summary))

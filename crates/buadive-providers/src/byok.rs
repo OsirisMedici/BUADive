@@ -52,7 +52,7 @@ pub(crate) fn is_opencode_gateway(base: &str) -> bool {
         .is_some_and(|h| h == "opencode.ai" || h.ends_with(".opencode.ai"))
 }
 
-/// Identifies BUA Dive to gateways that ask clients to send their own user agent.
+/// Identifies Rook to gateways that ask clients to send their own user agent.
 pub(crate) fn buadive_user_agent() -> String {
     format!("buadive/{}", env!("CARGO_PKG_VERSION"))
 }

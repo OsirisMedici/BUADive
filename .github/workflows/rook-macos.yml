@@ -1,0 +1,37 @@
+name: Build Rook for Apple Silicon
+on:
+  push:
+    branches: [rook]
+    paths:
+      - 'crates/**'
+      - 'assets/**'
+      - 'Cargo.*'
+      - 'rust-toolchain.toml'
+      - 'scripts/**'
+      - '.github/workflows/rook-macos.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package Rook for local signing
+        env:
+          CARGO_PROFILE_RELEASE_LTO: 'false'
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+        run: |
+          ./scripts/package-mac.sh
+          target/release/macos/Rook.app/Contents/MacOS/Rook --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rook-macOS-arm64
+          path: |
+            target/release/Rook-macOS-arm64.zip
+            scripts/entitlements.plist
+          if-no-files-found: error
+          retention-days: 7

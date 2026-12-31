@@ -186,7 +186,7 @@ pub(crate) fn action_label(tool: &str) -> &'static str {
         "show_numbers" => "Showing numbers",
         "hide_numbers" => "Hiding numbers",
         "click_number" => "Clicking number",
-        "app_control" => "Updating BUA Dive",
+        "app_control" => "Updating Rook",
         "inspect" => "Reading controls",
         "wait" | "watch_dom" => "Watching for changes",
         "memory_save" => "Saving memory",
@@ -230,18 +230,18 @@ pub(crate) fn action_caption(tool: &str, args: &Value) -> String {
     if target.is_empty() { action_label(tool).into() } else { format!("{verb} {}", short_label(target, 30)) }
 }
 
-/// Hands a command for BUA Dive itself to the app and says what happens next.
+/// Hands a command for Rook itself to the app and says what happens next.
 fn app_control(args: &Value, hub: Option<&SteeringHub>) -> Result<&'static str> {
     let action = args["action"].as_str().unwrap_or("");
     let command = AppCommand::from_id(action).ok_or_else(|| anyhow!("unknown app_control action '{action}'"))?;
-    anyhow::ensure!(hub.is_some_and(|hub| hub.send_app_commands(&[command])), "BUA Dive's window and notch are not running");
+    anyhow::ensure!(hub.is_some_and(|hub| hub.send_app_commands(&[command])), "Rook's window and notch are not running");
     Ok(match command {
         AppCommand::StopListening => "Listening stops when the user finishes this sentence.",
         AppCommand::HideNotch => "Hid the notch.",
         AppCommand::HideOutput => "Dismissed the current reply.",
         AppCommand::StopSpeaking => "Stopped reading aloud.",
         AppCommand::ShowNotch => "The notch is visible.",
-        AppCommand::OpenWindow => "Opened the BUA Dive window.",
+        AppCommand::OpenWindow => "Opened the Rook window.",
     })
 }
 
@@ -594,7 +594,7 @@ impl ToolExecutor {
                         settle_ms = 45;
                     } else if is_self_target_query(&target_low) {
                         return Err(anyhow!(
-                            "Never switch to BUA Dive's own window; target the user's browser tab or app instead"
+                            "Never switch to Rook's own window; target the user's browser tab or app instead"
                         ));
                     } else if let Some(url) = fallback_url {
                         #[cfg(target_os = "linux")]
@@ -672,7 +672,7 @@ impl ToolExecutor {
                 let app_low = app.to_ascii_lowercase();
                 if is_self_target_query(&app_low) {
                     return Err(anyhow!(
-                        "BUA Dive is already running as the overlay agent — never launch or focus BUA Dive's own window; target the user's app or browser instead"
+                        "Rook is already running as the overlay agent — never launch or focus Rook's own window; target the user's app or browser instead"
                     ));
                 }
                 let window_keys = app_window_keys(app, &self.apps);
@@ -906,7 +906,7 @@ impl ToolExecutor {
                 let wins = self.uia.list_windows().await?;
                 let target_opt = if title_q.is_empty() {
                     wins.into_iter().find(|w| w.is_foreground).or_else(|| {
-                        // Allow minimizing/closing if BUA Dive's companion window happens to be foreground
+                        // Allow minimizing/closing if Rook's companion window happens to be foreground
                         // and the user explicitly said "minimize this app" with empty title.
                         is_minimize_or_close
                             .then(|| last_snap.map(|s| s.window.clone()))
@@ -925,7 +925,7 @@ impl ToolExecutor {
 
                 if target_opt.is_none() && is_self_target_query(&title_q) && !is_minimize_or_close {
                     return Err(anyhow!(
-                        "Cannot focus/open BUA Dive's own window — focus the user's browser or target app instead"
+                        "Cannot focus/open Rook's own window — focus the user's browser or target app instead"
                     ));
                 }
 
@@ -2135,7 +2135,7 @@ impl ToolExecutor {
                     img_height: shot.img_height as i32,
                 });
                 output = format!(
-                    "Snippet captured ({}, {}x{}, {} bytes). Screen origin=({},{}), region={}x{}. EASIEST & EXACT (no math needed): pass image pixels directly as click {{\"ix\":X,\"iy\":Y}} or annotate_screen {{\"img_rect\":[x1,y1,x2,y2],\"label\":\"...\"}} — BUA Dive converts automatically! (Or manual screen coords: x = {} + ix*{}/{}, y = {} + iy*{}/{}.) {}",
+                    "Snippet captured ({}, {}x{}, {} bytes). Screen origin=({},{}), region={}x{}. EASIEST & EXACT (no math needed): pass image pixels directly as click {{\"ix\":X,\"iy\":Y}} or annotate_screen {{\"img_rect\":[x1,y1,x2,y2],\"label\":\"...\"}} — Rook converts automatically! (Or manual screen coords: x = {} + ix*{}/{}, y = {} + iy*{}/{}.) {}",
                     shot.resolution,
                     shot.img_width,
                     shot.img_height,
@@ -2662,7 +2662,7 @@ impl ToolExecutor {
                     img_height: shot.img_height as i32,
                 });
                 output = format!(
-                    "Screenshot captured ({}, {}x{}, {} bytes). Screen origin=({},{}), original size={}x{}. EASIEST & EXACT (no math needed): pass image pixels directly as click {{\"ix\":X,\"iy\":Y}} or annotate_screen {{\"img_rect\":[x1,y1,x2,y2],\"label\":\"...\"}} — BUA Dive converts automatically! (Or manual screen coords: x = {} + ix*{}/{}, y = {} + iy*{}/{}.){}{}",
+                    "Screenshot captured ({}, {}x{}, {} bytes). Screen origin=({},{}), original size={}x{}. EASIEST & EXACT (no math needed): pass image pixels directly as click {{\"ix\":X,\"iy\":Y}} or annotate_screen {{\"img_rect\":[x1,y1,x2,y2],\"label\":\"...\"}} — Rook converts automatically! (Or manual screen coords: x = {} + ix*{}/{}, y = {} + iy*{}/{}.){}{}",
                     shot.resolution,
                     shot.img_width,
                     shot.img_height,
@@ -3431,7 +3431,7 @@ fn is_self_target_query(q: &str) -> bool {
         .chars()
         .filter(|c| c.is_ascii_alphanumeric())
         .collect();
-    matches!(compact.as_str(), "buadive" | "buadiveexe" | "buadivecomputer")
+    matches!(compact.as_str(), "rook" | "rookexe" | "rookapp" | "buadive" | "buadiveexe" | "buadivecomputer")
 }
 
 /// Returns a site-matching query when `open_url` targets a root app/site homepage that should
@@ -5193,7 +5193,9 @@ mod tests {
 
     #[test]
     fn guards_against_targeting_own_bua_dive_window_or_app() {
-        assert!(is_self_target_query("BUA Dive"));
+        assert!(is_self_target_query("Rook"));
+        assert!(is_self_target_query("Rook.app"));
+        assert!(!is_self_target_query("Rook docs"));
         assert!(is_self_target_query("buadive.exe"));
         assert!(is_self_target_query("buadive"));
         assert!(!is_self_target_query("Dia"));

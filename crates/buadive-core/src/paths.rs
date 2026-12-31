@@ -69,10 +69,18 @@ pub fn local_data_root() -> Option<PathBuf> {
 fn settings_live_in_application_support_not_temp() {
     let home = home_dir().expect("HOME");
     let path = crate::AppConfig::config_path();
-    assert!(path.starts_with(home.join("Library/Application Support/BUADive-Computer")));
+    assert!(path.starts_with(home.join("Library/Application Support/Rook")));
     assert!(!path.starts_with(std::env::temp_dir()));
     assert_eq!(
         local_data_root(),
         Some(home.join("Library/Application Support"))
+    );
+}
+
+#[test]
+fn rook_uses_its_own_profile() {
+    assert_eq!(
+        crate::AppConfig::config_path(),
+        config_root().join("Rook").join("config.json")
     );
 }

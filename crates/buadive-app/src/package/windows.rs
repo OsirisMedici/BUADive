@@ -19,7 +19,7 @@ pub fn installed_path() -> Result<PathBuf> {
     Ok(
         PathBuf::from(std::env::var_os("LOCALAPPDATA").context("Missing LocalAppData")?)
             .join("Programs")
-            .join("BUA Dive")
+            .join("Rook")
             .join("buadive.exe"),
     )
 }
@@ -56,7 +56,7 @@ fn copy_app(source: &Path, target: &Path, shortcut: &Path) -> Result<()> {
     fs::copy(source, &temp).context("Could not copy the application into the installation directory")?;
     if let Err(err) = rename_with_retry(&temp, target) {
         let _ = fs::remove_file(&temp);
-        return Err(err).context("Close BUA Dive and try setup again");
+        return Err(err).context("Close Rook and try setup again");
     }
     unsafe {
         CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok().context("Could not initialize Windows shortcuts")?;
@@ -90,7 +90,7 @@ pub fn launch_app(target: &Path) -> Result<()> {
 pub fn setup(source: &Path, launch: bool) -> Result<()> {
     let target = installed_path()?;
     let shortcut = PathBuf::from(std::env::var_os("APPDATA").context("Missing AppData")?)
-        .join(r"Microsoft\Windows\Start Menu\Programs\BUA Dive.lnk");
+        .join(r"Microsoft\Windows\Start Menu\Programs\Rook.lnk");
     copy_app(source, &target, &shortcut)?;
     if launch {
         launch_app(&target)?;
@@ -110,7 +110,7 @@ pub fn report_error(error: &anyhow::Error) {
         MessageBoxW(
             None,
             &HSTRING::from(format!("{error:#}")),
-            windows::core::w!("BUA Dive setup"),
+            windows::core::w!("Rook setup"),
             MB_ICONERROR,
         );
     }
@@ -122,7 +122,7 @@ fn install_and_replace_in_isolated_profile() -> Result<()> {
     fs::create_dir(&folder)?;
     let source = folder.join(ASSET);
     let target = folder.join("app").join("buadive.exe");
-    let link = folder.join("Start Menu").join("BUA Dive.lnk");
+    let link = folder.join("Start Menu").join("Rook.lnk");
     for data in [b"old", b"new"] {
         fs::write(&source, data)?;
         copy_app(&source, &target, &link)?;

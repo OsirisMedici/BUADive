@@ -1,4 +1,4 @@
-//! Lightweight, zero-dependency UI internationalization for BUA Dive.
+//! Lightweight, zero-dependency UI internationalization for Rook.
 //!
 //! Design goals:
 //! - `UiLanguage::English` always returns the original English copy verbatim so the default
@@ -245,8 +245,8 @@ pub fn clipboard_error(lang: UiLanguage, err: impl std::fmt::Display) -> String 
 
 pub fn couldnt_open_feedback(lang: UiLanguage, err: impl std::fmt::Display) -> String {
     match lang {
-        UiLanguage::English => format!("Couldn't open feedback form: {err}"),
-        UiLanguage::ChineseSimplified => format!("无法打开反馈表单：{err}"),
+        UiLanguage::English => format!("Couldn't open GitHub: {err}"),
+        UiLanguage::ChineseSimplified => format!("无法打开 GitHub：{err}"),
     }
 }
 
@@ -596,8 +596,8 @@ pub fn voice_model_pack_desc(lang: UiLanguage, model: &str, quant: &str) -> Stri
 
 pub fn home_wake_tip(lang: UiLanguage, shortcut: &str) -> String {
     match lang {
-        UiLanguage::English => format!("Say “Hey Dive” or press {shortcut} to speak"),
-        UiLanguage::ChineseSimplified => format!("说「Hey Dive」或按 {shortcut} 开始说话"),
+        UiLanguage::English => format!("Say “Hey Rook” or press {shortcut} to speak"),
+        UiLanguage::ChineseSimplified => format!("说「Hey Rook」或按 {shortcut} 开始说话"),
     }
 }
 
@@ -749,10 +749,10 @@ pub fn system_settings_failed(lang: UiLanguage, err: &str) -> String {
 pub fn permission_reset_ok(lang: UiLanguage, title: &str) -> String {
     match lang {
         UiLanguage::English => {
-            format!("{title} was reset. Quit and reopen BUA Dive, then allow access.")
+            format!("{title} was reset. Quit and reopen Rook, then allow access.")
         }
         UiLanguage::ChineseSimplified => {
-            format!("已重置「{title}」权限。请退出并重新打开 BUA Dive，然后重新授权。")
+            format!("已重置「{title}」权限。请退出并重新打开 Rook，然后重新授权。")
         }
     }
 }
@@ -859,12 +859,12 @@ fn zh_cn(en: &'static str) -> &'static str {
         "Voice" => "语音",
         "Ultra-fast mode" => "极速模式",
         "Ultra-fast" => "极速模式",
-        "Feedback / Complaints" => "问题反馈 / 建议",
-        "Open the BUA Dive feedback & complaints form in your default browser." => {
-            "在默认浏览器中打开 BUA Dive 反馈表单。"
+        "Rook on GitHub" => "Rook 的 GitHub 页面",
+        "Open the Rook project on GitHub." => {
+            "在 GitHub 上打开 Rook 项目。"
         }
-        "Opened Feedback / Complaints form in your browser." => {
-            "已在浏览器中打开问题反馈表单。"
+        "Opened Rook on GitHub." => {
+            "已在 GitHub 上打开 Rook。"
         }
         "Update ready" => "更新已就绪",
 
@@ -896,7 +896,7 @@ fn zh_cn(en: &'static str) -> &'static str {
         "Choose one provider to get started" => "选择一个提供商即可开始",
         "Sign in with your own account." => "使用你自己的订阅账号登录即可。",
         "Choose model" => "选择模型",
-        "Open BUA Dive" => "打开 BUA Dive",
+        "Open Rook" => "打开 Rook",
         "Back" => "返回",
         "Skip setup" => "跳过引导",
         "Interface language" => "界面语言",
@@ -973,8 +973,8 @@ fn zh_cn(en: &'static str) -> &'static str {
         "Finish your task and turn off the microphone to restart." => {
             "请先结束当前任务并关闭麦克风后再重启更新。"
         }
-        "BUA Dive checks every six hours and installs updates when you quit." => {
-            "BUA Dive 每 6 小时自动检查一次更新，并在退出时安装。"
+        "Rook checks every six hours and installs updates when you quit." => {
+            "Rook 每 6 小时自动检查一次更新，并在退出时安装。"
         }
         "Install and restart" => "安装并重启",
         "Check now" => "立即检查",
@@ -1082,9 +1082,9 @@ fn zh_cn(en: &'static str) -> &'static str {
         "Point at a control and ask “What does this mean?” Its position and accessible label help the model answer." => {
             "指向屏幕控件并提问「这是什么意思？」时，将附带光标位置与控件无障碍标签帮助模型回答。"
         }
-        "Wake with “Hey Dive”" => "使用「Hey Dive」语音唤醒",
-        "Keeps the mic and local speech model on in standby. Say “Hey Dive” alone or before a task. Stop returns to standby." => {
-            "在待命状态保持麦克风和本地语音模型就绪，说出「Hey Dive」或直接带任务唤醒；停止后回到待命状态。"
+        "Wake with “Hey Rook”" => "使用「Hey Rook」语音唤醒",
+        "Keeps the mic and local speech model on in standby. Say “Hey Rook” alone or before a task. Stop returns to standby." => {
+            "在待命状态保持麦克风和本地语音模型就绪，说出「Hey Rook」或直接带任务唤醒；停止后回到待命状态。"
         }
         "Speak actions and replies" => "语音播报操作与回复",
         "Announces app launches and navigation, and reads replies in your Mac’s system voice." => {
@@ -1100,10 +1100,10 @@ fn zh_cn(en: &'static str) -> &'static str {
         "Retry" => "重试",
         "Install and enable" => "安装并启用",
         "Filter side conversations with Jev" => "使用 Jev 过滤无关闲聊",
-        "When the intended listener is unclear, BUA Dive sends the final transcript to TypeSafe. Usage charges may apply. Manage the key under Providers." => {
+        "When the intended listener is unclear, Rook sends the final transcript to TypeSafe. Usage charges may apply. Manage the key under Providers." => {
             "当无法确定是否在对电脑说话时，将最终转写文本发送至 TypeSafe 判定（可能产生 API 费用）。可在「提供商」页管理密钥。"
         }
-        "When the intended listener is unclear, BUA Dive sends the final transcript to TypeSafe. Usage charges may apply. Unavailable until you add a key under Providers or set TYPESAFE_API_KEY." => {
+        "When the intended listener is unclear, Rook sends the final transcript to TypeSafe. Usage charges may apply. Unavailable until you add a key under Providers or set TYPESAFE_API_KEY." => {
             "当无法确定是否在对电脑说话时，将最终转写文本发送至 TypeSafe 判定（可能产生 API 费用）。请先在「提供商」页添加密钥或设置 TYPESAFE_API_KEY。"
         }
 
@@ -1354,16 +1354,16 @@ fn zh_cn(en: &'static str) -> &'static str {
         "Not allowed" => "未允许",
         "Reset" => "重置",
         "Open System Settings" => "打开系统设置",
-        "BUA Dive has the access it needs to control this Mac." => {
-            "BUA Dive 已具备控制此 Mac 所需的全部权限。"
+        "Rook has the access it needs to control this Mac." => {
+            "Rook 已具备控制此 Mac 所需的全部权限。"
         }
         "One required permission is missing." => "缺少 1 项必需权限。",
         "Two required permissions are missing." => "缺少 2 项必需权限。",
-        "Turn on BUA Dive in System Settings, then quit and reopen it. If it is already on there, that access may belong to an older build. Press Reset, reopen BUA Dive and allow access again." => {
-            "请在系统设置中开启 BUA Dive 权限，然后退出并重新打开应用。若列表中已开启但仍提示未允许，可能是旧版本残留，点击「重置」后重开应用并重新授权即可。"
+        "Turn on Rook in System Settings, then quit and reopen it. If it is already on there, that access may belong to an older build. Press Reset, reopen Rook and allow access again." => {
+            "请在系统设置中开启 Rook 权限，然后退出并重新打开应用。若列表中已开启但仍提示未允许，可能是旧版本残留，点击「重置」后重开应用并重新授权即可。"
         }
-        "Turn on the terminal that runs BUA Dive in System Settings, then restart that terminal." => {
-            "请在系统设置中为运行 BUA Dive 的终端开启权限，然后重启该终端。"
+        "Turn on the terminal that runs Rook in System Settings, then restart that terminal." => {
+            "请在系统设置中为运行 Rook 的终端开启权限，然后重启该终端。"
         }
         "Check again" => "重新检测",
 
@@ -1427,7 +1427,7 @@ fn zh_cn(en: &'static str) -> &'static str {
 
         // Confirm dialog
         "Confirm action" => "确认操作",
-        "BUA Dive — Confirm" => "BUA Dive — 操作确认",
+        "Rook — Confirm" => "Rook — 操作确认",
         "Say \"Yes\" or \"No\"" => "请说「允许」或「取消」",
         "Y = Allow · Esc = Deny" => "Y 允许 · Esc 拒绝",
         "Consequential action" => "敏感操作确认",
@@ -1463,10 +1463,10 @@ fn zh_cn(en: &'static str) -> &'static str {
         "Tools" => "工具",
         "Reply" => "回复",
         "(empty)" => "（空）",
-        "BUA Dive · Click to toggle the mic · Right-click to open or quit" => {
-            "BUA Dive · 点击切换麦克风 · 右键打开或退出"
+        "Rook · Click to toggle the mic · Right-click to open or quit" => {
+            "Rook · 点击切换麦克风 · 右键打开或退出"
         }
-        "Quit BUA Dive" => "退出 BUA Dive",
+        "Quit Rook" => "退出 Rook",
 
         _ => en,
     }
@@ -1490,7 +1490,7 @@ mod tests {
             "Recent activity",
             "Ultra-fast",
             "Voice",
-            "Feedback / Complaints",
+            "Rook on GitHub",
             "Language",
             "Model",
             "Controls",
@@ -1516,11 +1516,11 @@ mod tests {
             "Recent activity",
             "Ultra-fast",
             "Voice",
-            "Feedback / Complaints",
+            "Rook on GitHub",
             "Get started",
             "Set up voice input",
             "Skip setup",
-            "Open BUA Dive",
+            "Open Rook",
             "Language",
             "Model",
             "Controls",

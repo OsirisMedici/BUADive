@@ -1588,7 +1588,7 @@ fn monitor_action(text: &str, may_wake: bool, verified: impl FnOnce() -> bool) -
     match local_control(text) {
         Some(MonitorAction::Silence) => MonitorAction::Silence,
         Some(MonitorAction::Hide) => if verified() { MonitorAction::Hide } else { MonitorAction::Ignore },
-        None if may_wake => crate::steerer::hey_dive(text)
+        None if may_wake => crate::steerer::hey_rook(text)
             .filter(|_| verified()).map_or(MonitorAction::Ignore, MonitorAction::Wake),
         _ => MonitorAction::Ignore,
     }
@@ -1605,10 +1605,10 @@ fn standby_allows_only_scoped_controls() {
     for text in ["stop", "stop listening", "open the app", "quiet mode", "hide output and stop listening"] {
         assert_eq!(monitor_action(text, true, || true), Ignore, "{text}");
     }
-    let request = "Hey Dive, what does this mean?";
+    let request = "Hey Rook, what does this mean?";
     assert_eq!(monitor_action(request, false, || true), Ignore, "playback cannot wake");
     assert_eq!(monitor_action(request, true, || false), Ignore, "speaker rejected");
-    assert_eq!(monitor_action("Hey Dive.", true, || true), Wake(String::new()));
+    assert_eq!(monitor_action("Hey Rook.", true, || true), Wake(String::new()));
     assert_eq!(monitor_action(request, true, || true), Wake("what does this mean?".into()));
 }
 
@@ -1636,7 +1636,7 @@ fn is_cancel_command(text: &str) -> bool {
     let mut command = clean.as_str();
     let prefixes = ["okay ", "ok ", "hey ", "no ", "wait ", "please ", "just "].into_iter();
     #[cfg(target_os = "linux")]
-    let prefixes = prefixes.chain(["skydive ", "sky dive ", "bua dive ", "buadive ", "dive ", "hej ", "nej "]);
+    let prefixes = prefixes.chain(["rook ", "skydive ", "sky dive ", "bua dive ", "buadive ", "dive ", "hej ", "nej "]);
     while let Some(rest) = prefixes.clone().find_map(|p| command.strip_prefix(p)) {
         command = rest.trim_start();
     }
@@ -1658,7 +1658,7 @@ fn natural_stop_phrases_cancel_but_other_uses_of_stop_do_not() {
     for text in ["Stop.", "Okay, stop.", "No, wait, stop it!", "Stop please", "stop drawing"] {
         assert!(is_cancel_command(text), "{text}");
     }
-    for text in ["Hey Skydive, stop!", "Wait!", "Never mind.", "Don't do that", "Stop everything"] {
+    for text in ["Hey Rook, stop!", "Hey Skydive, stop!", "Wait!", "Never mind.", "Don't do that", "Stop everything"] {
         assert_eq!(is_cancel_command(text), cfg!(target_os = "linux"), "{text}");
     }
     for text in ["Stop the music", "Don't stop", "Open the bus stop page", "Okay"] {

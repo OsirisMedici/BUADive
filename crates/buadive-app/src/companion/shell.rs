@@ -102,7 +102,7 @@ pub(super) fn build_sidebar(s: &CompanionState, k: &Kit, blurred: bool, has_titl
     });
     let brand = row().key("sidebar-brand").w_full().px(20.).gap(9.).items_center()
         .child(crate::art::sidebar_mark(34.))
-        .child(text("BUA Dive").font(inter_style(18., 620.).lh(24.)).color(text_primary()))
+        .child(text("Rook").font(inter_style(18., 620.).lh(24.)).color(text_primary()))
         .child(text(APP_SHORT_VERSION).font(inter_style(12., 510.).lh(15.)).color(text_muted()));
     let brand = if has_titlebar {
         // Preserve the logo center and navigation position below the 34-point strip.
@@ -221,23 +221,23 @@ pub(super) fn build_sidebar(s: &CompanionState, k: &Kit, blurred: bool, has_titl
 
     let feedback_button = row().key("sidebar-feedback").w_full()
         .h(36.).px(10.).gap(9.).radius(9.).items_center().hover(bg_hover())
-        .role("button").label(tr(lang, "Feedback / Complaints"))
-        .help(tr(lang, "Open the BUA Dive feedback & complaints form in your default browser."))
+        .role("button").label(tr(lang, "Rook on GitHub"))
+        .help(tr(lang, "Open the Rook project on GitHub."))
         .on_press(|s: &mut CompanionState| {
             let lang = s.lang();
             s.menu_open = false;
             if s.deps.is_some() {
-                if let Err(err) = buadive_cursor::AppCatalog::open_url(FEEDBACK_FORM_URL) {
+                if let Err(err) = buadive_cursor::AppCatalog::open_url(PROJECT_URL) {
                     s.toast = Some(i18n::couldnt_open_feedback(lang, err));
                 } else {
-                    s.toast = Some(tr(lang, "Opened Feedback / Complaints form in your browser.").into());
+                    s.toast = Some(tr(lang, "Opened Rook on GitHub.").into());
                 }
             } else {
-                s.toast = Some(tr(lang, "Opened Feedback / Complaints form in your browser.").into());
+                s.toast = Some(tr(lang, "Opened Rook on GitHub.").into());
             }
         })
         .child(icon(&ICON_FEEDBACK, 15.5).color(text_muted()))
-        .child(text(tr(lang, "Feedback / Complaints")).truncate().font(ui_style(lang, 12.5, 500.).lh(16.)).color(text_muted()))
+        .child(text(tr(lang, "Rook on GitHub")).truncate().font(ui_style(lang, 12.5, 500.).lh(16.)).color(text_muted()))
         .child(el().grow(1.))
         .child(icon(&ICON_EXTERNAL, 13.).color(text_dim()));
 

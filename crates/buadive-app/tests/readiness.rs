@@ -5,7 +5,7 @@ use std::{fs, process::Command};
 #[test]
 fn unavailable_model_blocks_local_launch_before_tool_dispatch() {
     let root = std::env::temp_dir().join(format!("buadive-model-{}", Uuid::new_v4()));
-    let dir = root.join("BUADive-Computer");
+    let dir = root.join("Rook");
     fs::create_dir_all(&dir).unwrap();
     let mut config = AppConfig::default();
     config.provider = ProviderKind::OpenAiByok;

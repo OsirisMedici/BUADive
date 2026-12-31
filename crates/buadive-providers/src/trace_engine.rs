@@ -1,7 +1,7 @@
 //! Asks Trace Engine, an app that runs AI models on the user's own computers, for an API key.
 //!
-//! This is the OAuth device flow (RFC 8628) against 127.0.0.1 only: Trace Engine and BUA Dive show
-//! the same code, the user approves it in Trace Engine, and BUA Dive gets the address of an
+//! This is the OAuth device flow (RFC 8628) against 127.0.0.1 only: Trace Engine and Rook show
+//! the same code, the user approves it in Trace Engine, and Rook gets the address of an
 //! OpenAI-compatible API and its own key. Dropping either future cancels the request.
 //!
 //! Protocol: <https://github.com/YourTraceApps/trace-engine/tree/main/kit>
@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-const CLIENT_NAME: &str = "BUA Dive";
+const CLIENT_NAME: &str = "Rook";
 const DEVICE_GRANT: &str = "urn:ietf:params:oauth:grant-type:device_code";
 /// How long Trace Engine gets to start after it is opened.
 const START_TIMEOUT: Duration = Duration::from_secs(20);
@@ -283,7 +283,7 @@ mod tests {
 
         let seen = seen.lock().unwrap();
         assert!(seen[0].starts_with("POST /oauth/device_authorization "));
-        assert!(seen[0].ends_with(r#"{"client_name":"BUA Dive"}"#));
+        assert!(seen[0].ends_with(r#"{"client_name":"Rook"}"#));
         assert!(seen[1].starts_with("POST /oauth/token "));
         assert!(seen[1].contains("dev-1") && seen[1].contains(DEVICE_GRANT));
         assert!(!seen[1].to_ascii_lowercase().contains("origin:"));

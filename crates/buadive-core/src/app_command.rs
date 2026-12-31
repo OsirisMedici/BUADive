@@ -1,4 +1,4 @@
-//! Spoken or typed commands that control BUA Dive itself, in English, Indonesian, Romanian and French.
+//! Spoken or typed commands that control Rook itself, in English, Indonesian, Romanian and French.
 //!
 //! Only an utterance made up entirely of known commands and polite filler matches, so "stop
 //! listening to music" and "hide the notch and open YouTube" still go to the model.
@@ -81,9 +81,9 @@ static PHRASES: LazyLock<Vec<(String, AppCommand)>> = LazyLock::new(|| {
     add(ShowNotch, &["buka"], &exact, "");
 
     add(OpenWindow, &["open", "show", "show me"],
-        &["bua dive", "buadive", "your window", "your settings", "the app window", "bua dive settings"], "");
+        &["rook", "buadive", "your window", "your settings", "the app window", "rook settings"], "");
     add(OpenWindow, &["buka", "tampilkan"],
-        &["bua dive", "buadive", "aplikasi bua dive", "jendela bua dive", "jendela aplikasi", "pengaturan bua dive"], "");
+        &["rook", "buadive", "aplikasi rook", "jendela rook", "jendela aplikasi", "pengaturan rook"], "");
 
     // Romanian, without diacritics. "notch-ul" arrives here as "notch ul".
     let notch_ro: Vec<String> = ["notch", "noch", "nutch"].iter()
@@ -95,7 +95,7 @@ static PHRASES: LazyLock<Vec<(String, AppCommand)>> = LazyLock::new(|| {
     add(HideNotch, &["ascunde", "inchide"], &notch_ro, "");
     add(ShowNotch, &["arata", "arata mi", "afiseaza"], &notch_ro, "");
     add(OpenWindow, &["deschide", "arata"],
-        &["bua dive", "buadive", "aplicatia bua dive", "fereastra bua dive", "setarile bua dive"], "");
+        &["rook", "buadive", "aplicatia rook", "fereastra rook", "setarile rook"], "");
     // French, without accents or apostrophes: "arrête d'écouter" arrives here as "arrete decouter".
     // "Coupe le micro" often means the one in a call, so that verb needs "ton".
     let notch_fr: Vec<String> = ["notch", "noch", "encoche"].iter()
@@ -109,7 +109,7 @@ static PHRASES: LazyLock<Vec<(String, AppCommand)>> = LazyLock::new(|| {
     add(HideNotch, &["cache", "cacher", "masque", "masquer", "enleve", "enlever", "ferme", "fermer"], &notch_fr, "");
     add(ShowNotch, &["montre", "montrer", "affiche", "afficher", "remets", "remettre"], &notch_fr, "");
     add(OpenWindow, &["ouvre", "ouvrir", "montre", "affiche", "afficher"],
-        &["bua dive", "buadive", "ta fenetre", "tes parametres", "tes reglages", "la fenetre de bua dive"], "");
+        &["rook", "buadive", "ta fenetre", "tes parametres", "tes reglages", "la fenetre de rook"], "");
     add(HideOutput, &["hide", "dismiss", "close"], &[
         "output", "the output", "the notch output", "notch output", "the reply", "reply", "the answer",
     ], "");
@@ -126,7 +126,7 @@ const LEADING: &[&str] = &[
     "hey", "ok", "okay", "oh", "alright", "so", "now", "please", "just", "also", "and", "then",
     "can you", "could you", "would you", "will you", "you can", "you could", "go ahead and",
     "i want you to", "i need you to", "id like you to", "i would like you to", "i want the app to",
-    "ask the app to", "tell the app to", "have the app", "make the app", "buadive", "bua dive",
+    "ask the app to", "tell the app to", "have the app", "make the app", "buadive", "rook",
     "oke", "eh", "tolong", "ayo", "coba", "dan", "lalu", "terus", "kemudian", "sekalian", "sekarang",
     "bisa", "bisakah", "kamu", "bisa kamu", "bisakah kamu", "kamu bisa", "saya mau kamu", "aku mau kamu",
     "minta aplikasinya", "suruh aplikasinya", "minta aplikasi", "suruh aplikasi",
@@ -238,7 +238,7 @@ mod tests {
             ("Unhide the nutch.", vec![ShowNotch]),
             ("Bring the notch back", vec![ShowNotch]),
             ("Show the notch again.", vec![ShowNotch]),
-            ("Open BUA Dive.", vec![OpenWindow]),
+            ("Open Rook.", vec![OpenWindow]),
             ("Could you ask the app to stop listening and hide the notch?", vec![StopListening, HideNotch]),
             ("Stop listening and hide the note.", vec![StopListening, HideNotch]),
             ("Hide the notch, then stop listening", vec![HideNotch, StopListening]),
@@ -256,7 +256,7 @@ mod tests {
             ("Ascunde notch-ul, te rog.", vec![HideNotch]),
             ("Nu mai asculta și ascunde notch-ul", vec![StopListening, HideNotch]),
             ("Arată notch-ul din nou", vec![ShowNotch]),
-            ("Deschide BUA Dive", vec![OpenWindow]),
+            ("Deschide Rook", vec![OpenWindow]),
             ("Arrête d'écouter.", vec![StopListening]),
             ("Arrête de m’écouter, s'il te plaît", vec![StopListening]),
             ("N'écoute plus", vec![StopListening]),

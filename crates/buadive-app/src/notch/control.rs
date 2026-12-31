@@ -11,13 +11,13 @@ fn socket_path() -> Result<PathBuf> {
         dir.is_absolute() && dir.metadata()?.permissions().mode() & 0o077 == 0,
         "Expected a private XDG_RUNTIME_DIR"
     );
-    Ok(dir.join("buadive.sock"))
+    Ok(dir.join("rook.sock"))
 }
 
 pub fn control(action: &str) -> Result<()> {
     UnixDatagram::unbound()?
         .send_to(action.as_bytes(), socket_path()?)
-        .context("Start the BUA Dive companion first")?;
+        .context("Start the Rook companion first")?;
     Ok(())
 }
 

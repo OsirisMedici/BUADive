@@ -1,4 +1,4 @@
-//! `BUA Dive.app`. The release asset is a zip of the bundle.
+//! `Rook.app`. The release asset is a zip of the bundle.
 use anyhow::{Context, Result, ensure};
 use std::{
     fs,
@@ -6,8 +6,8 @@ use std::{
     process::Command,
 };
 
-pub const ASSET: &str = "BUA-Dive-macOS-arm64.zip";
-const BUNDLE: &str = "BUA Dive.app";
+pub const ASSET: &str = "Rook-macOS-arm64.zip";
+const BUNDLE: &str = "Rook.app";
 
 /// The running bundle, or an error for a bare `buadive` binary.
 pub fn installed_path() -> Result<PathBuf> {
@@ -15,21 +15,21 @@ pub fn installed_path() -> Result<PathBuf> {
     exe.ancestors()
         .find(|p| p.extension().is_some_and(|e| e == "app"))
         .map(Path::to_owned)
-        .context("Move BUA Dive to Applications to install updates")
+        .context("Move Rook to Applications to install updates")
 }
 
 pub fn updates_dir() -> Result<PathBuf> {
     Ok(buadive_core::paths::local_data_root()
         .context("Missing home folder")?
-        .join("BUADive-Computer")
+        .join("Rook")
         .join("Updates"))
 }
 
 /// Unpacks next to `target`, so the swap is two renames on one volume.
 pub fn replace_bundle(target: &Path, archive: &Path) -> Result<()> {
     let folder = target.parent().context("Missing installation folder")?;
-    let stage = folder.join(format!(".bua-dive-update-{}", std::process::id()));
-    fs::create_dir(&stage).context("BUA Dive cannot write to its folder. Move it to Applications.")?;
+    let stage = folder.join(format!(".rook-update-{}", std::process::id()));
+    fs::create_dir(&stage).context("Rook cannot write to its folder. Move it to Applications.")?;
     let result = swap(target, archive, &stage);
     let _ = fs::remove_dir_all(&stage);
     result
@@ -50,14 +50,14 @@ fn swap(target: &Path, archive: &Path, stage: &Path) -> Result<()> {
 
 pub fn launch(bundle: &Path) -> Result<()> {
     let status = Command::new("/usr/bin/open").arg("-n").arg(bundle).status()?;
-    ensure!(status.success(), "BUA Dive was updated. Open it again.");
+    ensure!(status.success(), "Rook was updated. Open it again.");
     Ok(())
 }
 
 pub fn report_error(error: &anyhow::Error) {
     tracing::error!("{error:#}");
     let _ = Command::new("/usr/bin/osascript")
-        .args(["-e", "on run argv", "-e", "display alert \"BUA Dive\" message (item 1 of argv)", "-e", "end run"])
+        .args(["-e", "on run argv", "-e", "display alert \"Rook\" message (item 1 of argv)", "-e", "end run"])
         .arg(format!("{error:#}"))
         .status();
 }

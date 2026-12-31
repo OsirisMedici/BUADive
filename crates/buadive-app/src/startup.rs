@@ -1,5 +1,5 @@
 //! Per-user login startup registration (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run` on Windows).
-//! Launches BUA Dive silently into the tray with the Dynamic Notch active (`buadive gui --background`).
+//! Launches Rook silently into the tray with the Dynamic Notch active (`buadive gui --background`).
 
 use anyhow::Result;
 #[cfg(windows)]
@@ -16,20 +16,20 @@ use windows::Win32::System::Registry::{
 #[cfg(windows)]
 const RUN_SUBKEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 #[cfg(windows)]
-const VALUE_NAME: &str = "BUA Dive";
+const VALUE_NAME: &str = "Rook";
 
 #[cfg(windows)]
 fn wide_null(s: &str) -> Vec<u16> {
     s.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
-/// Formats the quoted Registry command line launching BUA Dive in background tray + notch mode.
+/// Formats the quoted Registry command line launching Rook in background tray + notch mode.
 #[allow(dead_code)]
 pub fn startup_command(exe: &Path) -> String {
     format!("\"{}\" gui --background", exe.display())
 }
 
-/// Enables or disables starting BUA Dive automatically when the current user signs in.
+/// Enables or disables starting Rook automatically when the current user signs in.
 #[cfg(target_os = "macos")]
 pub fn set_launch_at_startup(_enabled: bool) -> Result<()> {
     Ok(())
@@ -41,7 +41,7 @@ pub fn is_launch_at_startup_enabled() -> bool {
     false
 }
 
-/// Enables or disables starting BUA Dive automatically when the current Windows user signs in.
+/// Enables or disables starting Rook automatically when the current Windows user signs in.
 #[cfg(windows)]
 pub fn set_launch_at_startup(enabled: bool) -> Result<()> {
     let subkey = wide_null(RUN_SUBKEY);
@@ -88,7 +88,7 @@ pub fn set_launch_at_startup(enabled: bool) -> Result<()> {
     result
 }
 
-/// Returns `true` when `HKCU\...\Run\BUA Dive` is currently present.
+/// Returns `true` when `HKCU\...\Run\Rook` is currently present.
 #[cfg(windows)]
 #[allow(dead_code)]
 pub fn is_launch_at_startup_enabled() -> bool {
@@ -132,17 +132,17 @@ mod tests {
 
     #[test]
     fn formats_quoted_background_startup_command() {
-        let cmd = startup_command(Path::new(r"C:\Users\Ali\AppData\Local\Programs\BUA Dive\buadive.exe"));
+        let cmd = startup_command(Path::new(r"C:\Users\Ali\AppData\Local\Programs\Rook\buadive.exe"));
         assert_eq!(
             cmd,
-            r#""C:\Users\Ali\AppData\Local\Programs\BUA Dive\buadive.exe" gui --background"#
+            r#""C:\Users\Ali\AppData\Local\Programs\Rook\buadive.exe" gui --background"#
         );
     }
 }
 
 #[cfg(target_os = "linux")]
 fn autostart() -> std::path::PathBuf {
-    buadive_core::paths::config_root().join("autostart/buadive.desktop")
+    buadive_core::paths::config_root().join("autostart/rook.desktop")
 }
 
 #[cfg(target_os = "linux")]
@@ -159,7 +159,7 @@ pub fn set_launch_at_startup(enabled: bool) -> Result<()> {
         std::fs::write(
             path,
             format!(
-                "[Desktop Entry]\nType=Application\nName=BUA Dive\nExec=\"{}\" gui --background\n",
+                "[Desktop Entry]\nType=Application\nName=Rook\nExec=\"{}\" gui --background\n",
                 exe.replace('%', "%%")
             ),
         )?;

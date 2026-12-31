@@ -14,7 +14,7 @@ pub const ASSET: &str = "BUA-Dive-Linux-source-only";
 pub fn installed_path() -> Result<PathBuf> {
     let target = buadive_core::paths::home_dir()
         .context("Missing HOME")?
-        .join(".local/bin/buadive");
+        .join(".local/bin/rook");
     ensure!(
         std::env::current_exe()? == target,
         "Update this build using its package manager or rebuild from source"
@@ -24,7 +24,7 @@ pub fn installed_path() -> Result<PathBuf> {
 pub fn updates_dir() -> Result<PathBuf> {
     Ok(buadive_core::paths::local_data_root()
         .context("Missing data home")?
-        .join("BUADive-Computer/Updates"))
+        .join("Rook/Updates"))
 }
 pub fn replace_bundle(target: &Path, image: &Path) -> Result<()> {
     let stage = target.with_file_name(format!(".buadive-{}", std::process::id()));

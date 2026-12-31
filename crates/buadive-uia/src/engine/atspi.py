@@ -131,15 +131,15 @@ def windows():
             process = os.path.basename(os.readlink(f"/proc/{pid}/exe"))
         except OSError:
             process = optional(app.get_name) or ""
-        if process.lower() == "buadive":
+        if process.lower() in ("rook", "buadive"):
             continue
         for win in children(app):
             try:
                 state = win.get_state_set()
                 title = optional(win.get_name) or ""
                 if title in (
-                    "BUA Dive Answer", "BUADive Cursor", "BUADive Dynamic Notch", "BUADive Dive Lens",
-                    "BUADive Annotations", "BUADive Screen Annotations",
+                    "Rook Answer", "Rook Cursor", "Rook Dynamic Notch", "Rook Dive Lens",
+                    "Rook Annotations", "Rook Screen Annotations",
                 ):
                     continue
                 if state.contains(S.DEFUNCT):
@@ -173,7 +173,7 @@ def merge_hypr(windows):
     active = json.loads(run("hyprctl", "-j", "activewindow")).get("address")
     clients = [
         c for c in json.loads(run("hyprctl", "-j", "clients"))
-        if c["mapped"] and c["pid"] != os.getppid() and c["class"].lower() != "buadive"
+        if c["mapped"] and c["pid"] != os.getppid() and c["class"].lower() not in ("rook", "buadive")
     ]
     by_pid = defaultdict(list)
     for win in windows:
@@ -231,7 +231,7 @@ def merge_niri(windows):
     clients = [
         c for c in raw_clients
         if c.get("pid") and c["pid"] != os.getppid()
-        and (c.get("app_id") or "").lower() != "buadive"
+        and (c.get("app_id") or "").lower() not in ("rook", "buadive")
     ]
     by_pid = defaultdict(list)
     for win in windows:

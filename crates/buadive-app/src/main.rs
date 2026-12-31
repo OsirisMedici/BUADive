@@ -39,9 +39,9 @@ use std::time::Duration;
 
 #[derive(Parser)]
 #[command(
-    name = "buadive",
+    name = "Rook",
     version,
-    about = "BUA Dive: Ultra-fast pure-Rust computer-use agent"
+    about = "Rook controls your desktop by voice or text"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -169,7 +169,7 @@ enum Commands {
         #[arg(long, num_args = 0..=1, default_missing_value = "127.0.0.1:8787")]
         http: Option<String>,
     },
-    /// Register BUA Dive MCP server in Claude Code, Codex, Antigravity, Cursor, or OpenCode
+    /// Register Rook MCP server in Claude Code, Codex, Antigravity, Cursor, or OpenCode
     Connect {
         /// Target client: claude, codex, antigravity, cursor, opencode, or all
         #[arg(default_value = "all")]
@@ -900,7 +900,7 @@ async fn run_cli_task(
     };
 
     println!(
-        "=== BUA Dive Run ===\nProvider: {} | Model: {} ({})\nGoal: {}\n",
+        "=== Rook Run ===\nProvider: {} | Model: {} ({})\nGoal: {}\n",
         cfg.provider.display_name(),
         cfg.model,
         cfg.reasoning_effort.label(),
@@ -1190,7 +1190,7 @@ async fn run_test_suite(
         );
     }
 
-    println!("\n=== BUA Dive Test Suite Report ({}) ===", cfg.model);
+    println!("\n=== Rook Test Suite Report ({}) ===", cfg.model);
     let mut all_ok = true;
     for r in &results {
         if !r.passed {

@@ -1097,7 +1097,7 @@ impl AgentHarness {
                     log("Resuming task", &input.text);
                     let mut window_note = String::new();
                     if let Some(win) = old.window {
-                        // Never auto-refocus BUA Dive's own companion window when resuming a task!
+                        // Never auto-refocus Rook's own companion window when resuming a task!
                         if !buadive_uia::is_self_window(&win) {
                             window_note = format!("Previously active window: {} ({}).", win.title, win.process_name);
                             // Check identity before restoring focus. A handle may have been recycled.
@@ -4121,7 +4121,7 @@ impl AgentHarness {
                 && matches!(&decision, AgentDecision::Done { summary, .. } if missing_desktop_tools(summary))
             {
                 reminded_desktop = true;
-                recovery_note = "BUA Dive executes the JSON desktop steps you return. Inspect the current screen first, then use the supported actions for the user's request. Do not repeat completed actions. Respect permission limits and report any actual blocker.".into();
+                recovery_note = "Rook executes the JSON desktop steps you return. Inspect the current screen first, then use the supported actions for the user's request. Do not repeat completed actions. Respect permission limits and report any actual blocker.".into();
                 self.traces.push_event(&run_id, TraceEvent::new(step, TraceEventKind::StatusUpdate,
                     "Clarifying desktop controls", &recovery_note));
                 continue 'planning;
@@ -8734,7 +8734,7 @@ fn strips_premature_inline_done_after_navigation_or_observation() {
             mk("open_url", serde_json::json!({"url": "https://docs.new"})),
             mk("done", serde_json::json!({"summary": "Opened doc and wrote bullets."})),
         ],
-        "Open a new Google Doc (docs.new) and write a 3-bullet summary of BUA Dive.",
+        "Open a new Google Doc (docs.new) and write a 3-bullet summary of Rook.",
         false
     ).is_some());
 

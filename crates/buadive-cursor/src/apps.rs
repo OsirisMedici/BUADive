@@ -119,7 +119,7 @@ impl AppCatalog {
         }
         if is_self_app_name(q) {
             return Err(anyhow!(
-                "BUA Dive is already running as your overlay agent; do not launch or focus BUA Dive's own window"
+                "Rook is already running as your overlay agent; do not launch or focus Rook's own window"
             ));
         }
 
@@ -437,7 +437,7 @@ fn normalize_incognito_url(url: &str) -> Result<String> {
 fn is_self_app_name(name: &str) -> bool {
     let low = name.trim().to_ascii_lowercase();
     let compact: String = low.chars().filter(|c| c.is_ascii_alphanumeric()).collect();
-    compact == "buadive" || compact == "buadiveexe" || compact == "buadivecomputer"
+    matches!(compact.as_str(), "rook" | "rookexe" | "rookapp") || compact == "buadive" || compact == "buadiveexe" || compact == "buadivecomputer"
 }
 
 fn collect_files(
@@ -512,9 +512,9 @@ mod tests {
 
         let desktop = AppCatalog::resolve_known_path("Desktop");
         assert!(desktop.ends_with("Desktop"));
-        assert!(is_self_app_name("BUA Dive"));
+        assert!(is_self_app_name("Rook"));
         assert!(is_self_app_name("buadive.exe"));
-        assert!(cat.launch_app("BUA Dive", None).is_err());
+        assert!(cat.launch_app("Rook", None).is_err());
         // Unsafe URI schemes MUST be rejected by open_url (#62)
         for bad in [
             "file:///C:/Windows/win.ini",
@@ -561,8 +561,8 @@ mod tests {
                 "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture",
             ),
             (
-                "x-apple.systempreferences:com.apple.preference.notifications?id=com.buadive.app",
-                "x-apple.systempreferences:com.apple.preference.notifications?id=com.buadive.app",
+                "x-apple.systempreferences:com.apple.preference.notifications?id=com.osirismedici.rook",
+                "x-apple.systempreferences:com.apple.preference.notifications?id=com.osirismedici.rook",
             ),
             (
                 "x-apple.systempreferences:com.apple.WiFi-Settings.extension",
@@ -745,7 +745,7 @@ mod tests {
             "x-apple.systempreferences:",
             "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
             "X-APPLE.SYSTEMPREFERENCES:com.apple.preference.security?Privacy_ScreenCapture",
-            "x-apple.systempreferences:com.apple.preference.notifications?id=com.buadive.app",
+            "x-apple.systempreferences:com.apple.preference.notifications?id=com.osirismedici.rook",
             "https://example.com",
             "https://linear.app",
             "mailto:alice@example.com",

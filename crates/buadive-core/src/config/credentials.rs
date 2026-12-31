@@ -23,7 +23,7 @@ pub(super) trait Store {
 pub(super) struct SystemStore;
 
 fn entry(id: Uuid) -> Result<keyring::Entry> {
-    keyring::Entry::new("com.buadive.app.byok", &id.to_string())
+    keyring::Entry::new("com.osirismedici.rook.byok", &id.to_string())
         .map_err(|_| anyhow!("Cannot open the OS credential store"))
 }
 
@@ -33,7 +33,7 @@ impl Store for SystemStore {
             Ok(value) => Ok(Some(value)),
             Err(keyring::Error::NoEntry) => Ok(None),
             Err(_) => anyhow::bail!(
-                "Cannot read API keys. Unlock the OS credential store and restart BUA Dive."
+                "Cannot read API keys. Unlock the OS credential store and restart Rook."
             ),
         }
     }
@@ -95,7 +95,7 @@ pub(super) fn decode(raw: &str, store: &impl Store) -> Result<AppConfig> {
     }
     if unavailable {
         tracing::warn!(
-            "Cannot read API keys. Unlock the OS credential store and restart BUA Dive."
+            "Cannot read API keys. Unlock the OS credential store and restart Rook."
         );
     }
     cfg.credentials_unavailable = unavailable;
@@ -105,7 +105,7 @@ pub(super) fn decode(raw: &str, store: &impl Store) -> Result<AppConfig> {
 fn cleanup(store: &impl Store, ids: impl Iterator<Item = Uuid>) {
     for id in ids {
         if store.remove(id).is_err() {
-            tracing::warn!("Could not remove an unused BUA Dive credential from the OS store");
+            tracing::warn!("Could not remove an unused Rook credential from the OS store");
         }
     }
 }
@@ -113,7 +113,7 @@ fn cleanup(store: &impl Store, ids: impl Iterator<Item = Uuid>) {
 pub(super) fn save(cfg: &AppConfig, path: &Path, store: &impl Store) -> Result<()> {
     ensure!(
         !cfg.credentials_unavailable,
-        "Unlock the OS credential store and restart BUA Dive before saving settings."
+        "Unlock the OS credential store and restart Rook before saving settings."
     );
     let dir = path.parent().context("Missing settings directory")?;
     fs::create_dir_all(dir)?;

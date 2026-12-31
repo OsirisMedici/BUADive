@@ -1,4 +1,4 @@
-//! Connect Trace, on the OpenAI-compatible card: Trace Engine gives BUA Dive an address and a key
+//! Connect Trace, on the OpenAI-compatible card: Trace Engine gives Rook an address and a key
 //! after the user approves the same code there.
 
 use super::super::*;

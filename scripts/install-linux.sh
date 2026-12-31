@@ -4,7 +4,7 @@ set -euo pipefail
 source_file=${1:-target/release/buadive}
 bin="$HOME/.local/bin"
 data=${XDG_DATA_HOME:-"$HOME/.local/share"}
-dest="$bin/buadive"
+dest="$bin/rook"
 if [[ ! -f $source_file ]]; then
     echo "Build first with cargo build --locked --release -p buadive-app, or pass the path to a Linux release binary." >&2
     exit 1
@@ -15,13 +15,13 @@ if [[ $dest == *['"$`%\']* || $dest == *$'\n'* ]]; then
 fi
 install -d "$bin" "$data/applications"
 install -m755 "$source_file" "$dest"
-install -Dm644 "$(dirname "$0")/../assets/cursor.png" "$data/icons/hicolor/256x256/apps/buadive.png"
-cat > "$data/applications/buadive.desktop" <<DESKTOP
+install -Dm644 "$(dirname "$0")/../assets/logo.png" "$data/icons/hicolor/256x256/apps/rook.png"
+cat > "$data/applications/rook.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=BUA Dive
+Name=Rook
 Exec="$dest"
-Icon=buadive
+Icon=rook
 Terminal=false
 Categories=Utility;Accessibility;
 DESKTOP

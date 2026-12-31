@@ -52,9 +52,9 @@ impl LocalReflexStatus {
     }
 }
 
-/// Returns `%LOCALAPPDATA%\BUADive-Computer\reflex-pack` (or platform equivalent).
+/// Returns `%LOCALAPPDATA%\Rook\reflex-pack` (or platform equivalent).
 pub fn reflex_pack_dir() -> Option<PathBuf> {
-    Some(buadive_core::paths::local_data_root()?.join("BUADive-Computer").join("reflex-pack"))
+    Some(buadive_core::paths::local_data_root()?.join("Rook").join("reflex-pack"))
 }
 
 pub fn discover_local_reflex() -> LocalReflexStatus {

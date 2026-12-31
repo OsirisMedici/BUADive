@@ -164,7 +164,7 @@ pub(super) fn run_notch_window(shared: Arc<NotchShared>) -> Result<()> {
         let hwnd = CreateWindowExW(
             WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW,
             class_name,
-            w!("BUADive Dynamic Notch"),
+            w!("Rook Dynamic Notch"),
             WS_POPUP,
             init_x,
             top,
@@ -259,7 +259,7 @@ fn add_tray_icon(hwnd: HWND) {
             .lock()
             .as_ref()
             .map_or(UiLanguage::English, |st| st.shared.config.read().ui_language);
-        let tip = tr(lang, "BUA Dive · Click to toggle the mic · Right-click to open or quit");
+        let tip = tr(lang, "Rook · Click to toggle the mic · Right-click to open or quit");
         let max_chars = nid.szTip.len().saturating_sub(1);
         for (dst, src) in nid.szTip.iter_mut().take(max_chars).zip(tip.encode_utf16()) {
             *dst = src;
@@ -285,11 +285,11 @@ fn pick_tray_command(hwnd: HWND) -> Option<TrayCommand> {
             .lock()
             .as_ref()
             .map_or(UiLanguage::English, |st| st.shared.config.read().ui_language);
-        let open_w: Vec<u16> = tr(lang, "Open BUA Dive")
+        let open_w: Vec<u16> = tr(lang, "Open Rook")
             .encode_utf16()
             .chain(std::iter::once(0))
             .collect();
-        let quit_w: Vec<u16> = tr(lang, "Quit BUA Dive")
+        let quit_w: Vec<u16> = tr(lang, "Quit Rook")
             .encode_utf16()
             .chain(std::iter::once(0))
             .collect();

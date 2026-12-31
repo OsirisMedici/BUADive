@@ -33,7 +33,7 @@ pub fn show(text: &str) {
 fn run(rx: mpsc::Receiver<Option<String>>) {
     while let Ok(first) = rx.recv() {
         let Some(first) = first else { continue };
-        let Ok(panel) = Panel::new("BUADiveBubbles", "BUA Dive Answer") else {
+        let Ok(panel) = Panel::new("BUADiveBubbles", "Rook Answer") else {
             continue;
         };
         let mut history = VecDeque::from([first]);

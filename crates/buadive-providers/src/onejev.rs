@@ -109,20 +109,20 @@ impl OneJevStatus {
     }
 }
 
-/// Returns `%LOCALAPPDATA%\BUADive-Computer\vision-pack` (unified 4-mode `Dive-Vision-0.8B`).
+/// Returns `%LOCALAPPDATA%\Rook\vision-pack` (unified 4-mode `Dive-Vision-0.8B`).
 pub fn vision_pack_dir() -> Option<PathBuf> {
     Some(
         buadive_core::paths::local_data_root()?
-            .join("BUADive-Computer")
+            .join("Rook")
             .join("vision-pack"),
     )
 }
 
-/// Returns `%LOCALAPPDATA%\BUADive-Computer\onejev-pack` (or platform equivalent).
+/// Returns `%LOCALAPPDATA%\Rook\onejev-pack` (or platform equivalent).
 pub fn onejev_pack_dir() -> Option<PathBuf> {
     Some(
         buadive_core::paths::local_data_root()?
-            .join("BUADive-Computer")
+            .join("Rook")
             .join("onejev-pack"),
     )
 }
@@ -899,7 +899,7 @@ fn pick_free_loopback_port() -> Result<u16> {
     Ok(listener.local_addr()?.port())
 }
 
-const LIVE_EYES_SYSTEM_PROMPT: &str = "You are BUA Dive's fast local visual observer. \
+const LIVE_EYES_SYSTEM_PROMPT: &str = "You are Rook's fast local visual observer. \
 Describe the live desktop screen in ONE concise factual line (<=35 words, no markdown, no reasoning): \
 VIEW: <active page/app/view> | VISIBLE: <key visual controls, overlays, modals, canvases, or badges> | STATE: <ready|loading|popup|blocked>.";
 

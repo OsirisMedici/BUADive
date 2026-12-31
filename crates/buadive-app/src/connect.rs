@@ -110,7 +110,7 @@ pub fn upsert_mcp_config(path: &Path, exe_path: &Path, dry_run: bool) -> Result<
     Ok(formatted)
 }
 
-/// Registers BUA Dive with `codex mcp add`, which also honors `CODEX_HOME`.
+/// Registers Rook with `codex mcp add`, which also honors `CODEX_HOME`.
 fn connect_codex(exe: &Path, dry_run: bool) -> Result<()> {
     let exe = exe.to_string_lossy();
     let codex = buadive_providers::resolve_executable("codex")
@@ -185,7 +185,7 @@ pub fn run_connect(client_arg: &str, dry_run: bool) -> Result<()> {
         let preview = upsert_mcp_config(&cfg_path, &exe, dry_run)?;
         if dry_run {
             println!(
-                "[dry-run] Would register BUA Dive MCP in {} ({}):\n{}\n",
+                "[dry-run] Would register Rook MCP in {} ({}):\n{}\n",
                 client.label(),
                 cfg_path.display(),
                 preview
@@ -208,7 +208,7 @@ mod tests {
 
     #[test]
     fn codex_entry_is_only_added_when_the_list_clearly_lacks_it() {
-        let exe = r"C:\Program Files\BUA Dive\buadive.exe";
+        let exe = r"C:\Program Files\Rook\buadive.exe";
         let list = |enabled: bool, transport: Value| {
             json!([
                 {"name": "other", "enabled": true, "transport": {"type": "stdio", "command": "node", "args": []}},
@@ -250,7 +250,7 @@ mod tests {
         )
         .unwrap();
 
-        let exe = PathBuf::from(r"C:\Program Files\BUA Dive\buadive.exe");
+        let exe = PathBuf::from(r"C:\Program Files\Rook\buadive.exe");
         // Dry-run leaves disk untouched
         let dry = upsert_mcp_config(&cfg, &exe, true).unwrap();
         assert!(dry.contains("\"buadive\""));

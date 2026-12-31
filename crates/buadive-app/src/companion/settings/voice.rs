@@ -187,9 +187,9 @@ pub(super) fn voice_settings(s: &CompanionState, k: &Kit, stack: bool, overlays:
         tr(
             lang,
             if s.deps.is_some() && buadive_providers::jev::is_configured() {
-                "When the intended listener is unclear, BUA Dive sends the final transcript to TypeSafe. Usage charges may apply. Manage the key under Providers."
+                "When the intended listener is unclear, Rook sends the final transcript to TypeSafe. Usage charges may apply. Manage the key under Providers."
             } else {
-                "When the intended listener is unclear, BUA Dive sends the final transcript to TypeSafe. Usage charges may apply. Unavailable until you add a key under Providers or set TYPESAFE_API_KEY."
+                "When the intended listener is unclear, Rook sends the final transcript to TypeSafe. Usage charges may apply. Unavailable until you add a key under Providers or set TYPESAFE_API_KEY."
             },
         ),
         s.cfg_snapshot.jev_voice_filter,
@@ -213,8 +213,8 @@ pub(super) fn voice_settings(s: &CompanionState, k: &Kit, stack: bool, overlays:
                 k,
             ))
             .child(toggle_row(
-                tr(lang, "Wake with “Hey Dive”"),
-                tr(lang, "Keeps the mic and local speech model on in standby. Say “Hey Dive” alone or before a task. Stop returns to standby."),
+                tr(lang, "Wake with “Hey Rook”"),
+                tr(lang, "Keeps the mic and local speech model on in standby. Say “Hey Rook” alone or before a task. Stop returns to standby."),
                 s.cfg_snapshot.voice.wake_on_hey_dive,
                 "sw-wake",
                 |s: &mut CompanionState| {

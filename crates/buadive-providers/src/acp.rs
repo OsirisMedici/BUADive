@@ -23,7 +23,7 @@ struct StandbySession {
 
 const ANTIGRAVITY_AGENT: &str = r#"---
 name: buadive
-description: BUA Dive desktop assistant
+description: Rook desktop assistant
 mainAgent: true
 subagent: false
 inheritCustomizations: false
@@ -31,7 +31,7 @@ inheritMcp: false
 ---
 
 # Instructions
-Follow the desktop assistant instructions provided by BUA Dive.
+Follow the desktop assistant instructions provided by Rook.
 "#;
 
 // A workspace agent opts out of prompt inheritance without redirecting the CLI's
@@ -279,7 +279,7 @@ impl WarmAcpClient {
                 json!({
                     "protocolVersion": 1,
                     "clientCapabilities": { "fs": { "readTextFile": false, "writeTextFile": false } },
-                    "clientInfo": { "name": "BUADive-Computer", "title": "BUADive-Computer", "version": "0.1.0" }
+                    "clientInfo": { "name": "Rook", "title": "Rook", "version": "0.1.0" }
                 }),
                 Duration::from_secs(15),
             )

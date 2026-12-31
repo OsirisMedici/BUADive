@@ -56,7 +56,7 @@ fn warm_thread_drops_unbound_and_previous_turn_events() {
 /// Persistent warm JSON-RPC 2.0 client for `codex app-server --listen stdio://`.
 /// Eliminates cold `codex exec` process spawns (~6-10s/turn), preserves OpenAI prompt KV-cache
 /// across turns on a persistent thread, overrides Codex's heavy coding base instructions with
-/// BUA Dive's compact `SYSTEM_PROMPT`, streams live deltas, and supports instant `turn/interrupt`.
+/// Rook's compact `SYSTEM_PROMPT`, streams live deltas, and supports instant `turn/interrupt`.
 pub struct WarmCodexClient {
     pub(crate) isolated: bool,
     prefer_ultrafast: bool,
@@ -397,7 +397,7 @@ impl WarmCodexClient {
                 "initialize",
                 json!({
                     "clientInfo": {
-                        "name": "BUADive-Computer",
+                        "name": "Rook",
                         "version": "0.2.0"
                     }
                 }),
@@ -839,7 +839,7 @@ fn codex_reasoning_summary(effort: ReasoningEffort) -> &'static str {
 }
 
 fn codex_base_instructions(system_prompt: &str) -> String {
-    let contract = format!("Produce ONLY one raw JSON object for the external BUA Dive {} desktop runner. BUA Dive executes all desktop actions after you respond. Never invoke built-in shell, file, patch, or MCP tools.", buadive_core::paths::OS);
+    let contract = format!("Produce ONLY one raw JSON object for the external Rook {} desktop runner. Rook executes all desktop actions after you respond. Never invoke built-in shell, file, patch, or MCP tools.", buadive_core::paths::OS);
     if system_prompt.trim().is_empty() {
         contract
     } else {
@@ -888,7 +888,7 @@ fn build_server_request_reply(req_id: &Value, method: &str) -> Value {
                 "result": {
                     "contentItems": [{
                         "type": "input_text",
-                        "text": "Built-in CLI tools are disabled. Return ONLY one raw JSON object for BUA Dive."
+                        "text": "Built-in CLI tools are disabled. Return ONLY one raw JSON object for Rook."
                     }],
                     "success": false
                 }
@@ -898,7 +898,7 @@ fn build_server_request_reply(req_id: &Value, method: &str) -> Value {
             "id": req_id,
             "error": {
                 "code": -32601,
-                "message": "Unsupported server request in BUA Dive desktop planner"
+                "message": "Unsupported server request in Rook desktop planner"
             }
         }),
     }

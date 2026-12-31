@@ -137,6 +137,7 @@ pub(crate) fn is_shell_or_script_app(app: &str) -> bool {
 fn is_sensitive_path(raw: &str) -> bool {
     let norm = raw.trim().trim_matches('"').replace('\\', "/").to_ascii_lowercase();
     [
+        "rook/config.json",
         "buadive-computer/config.json",
         "/.ssh/",
         "/.aws/",
@@ -448,6 +449,7 @@ mod tests {
             ("open_app", json!({"app": "wt"})),
             ("open_app", json!({"app": "Command Prompt"})),
             ("open_app", json!({"app": "Windows PowerShell"})),
+            ("read_file", json!({"path": "/Users/alice/Library/Application Support/Rook/config.json"})),
             ("read_file", json!({"path": r"C:\Users\alice\AppData\Roaming\BUADive-Computer\config.json"})),
             ("read_file", json!({"path": "~/.ssh/id_ed25519"})),
             ("read_file", json!({"path": "/etc/passwd"})),

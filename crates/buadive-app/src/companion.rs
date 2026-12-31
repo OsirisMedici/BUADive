@@ -128,8 +128,8 @@ static ICON_WIN_CLOSE: Icon = Icon {
     body: r#"<path d="M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>"#,
 };
 
-const FEEDBACK_FORM_URL: &str = "https://forms.gle/5bHhbgA2NSRwJCUM9";
-const APP_SHORT_VERSION: &str = "v6.0";
+const PROJECT_URL: &str = "https://github.com/OsirisMedici/BUADive/tree/rook";
+const APP_SHORT_VERSION: &str = concat!("v", env!("CARGO_PKG_VERSION"));
 
 static ICON_FEEDBACK: Icon = Icon {
     name: "buadive-feedback",
@@ -1850,7 +1850,7 @@ fn handle_close_request(s: &mut CompanionState, _tx: &mut Tx) -> CloseResponse {
 }
 
 /// Applies the executable's embedded BUA PNG icon (`buadive.ico` resource #1) to our Win32 window
-/// so the Windows taskbar and Alt-Tab switcher show the crisp BUA Dive logo instead of a generic exe icon.
+/// so the Windows taskbar and Alt-Tab switcher show the crisp Rook logo instead of a generic exe icon.
 #[cfg(windows)]
 fn apply_window_icon_from_exe() {
     use windows::core::{w, PCWSTR};
@@ -1861,7 +1861,7 @@ fn apply_window_icon_from_exe() {
         WM_SETICON,
     };
     unsafe {
-        let hwnd = FindWindowW(PCWSTR::null(), w!("BUA Dive")).unwrap_or_default();
+        let hwnd = FindWindowW(PCWSTR::null(), w!("Rook")).unwrap_or_default();
         if hwnd.0.is_null() {
             return;
         }
@@ -1889,7 +1889,7 @@ pub fn run_rune_companion(deps: Arc<AppDeps>) {
         fonts: companion_fonts(),
         families: FAMILIES,
         ..AppSpec::new(
-            "BUA Dive",
+            "Rook",
             (1140.0, 720.0),
             CompanionState::preview_demo,
             view,
@@ -2333,7 +2333,7 @@ mod tests {
 
     fn runtime(close_to_tray: bool) -> rune::Runtime<CompanionState> {
         let app = App::new(AppSpec::new(
-            "BUA Dive test",
+            "Rook test",
             (1140.0, 720.0),
             CompanionState::preview_demo,
             view,
@@ -2869,9 +2869,9 @@ mod tests {
     }
 
     #[test]
-    fn sidebar_shows_v5_brand_and_feedback_button_below_model_selection() {
-        assert_eq!(APP_SHORT_VERSION, "v6.0");
-        assert_eq!(FEEDBACK_FORM_URL, "https://forms.gle/5bHhbgA2NSRwJCUM9");
+    fn sidebar_shows_version_and_project_link_below_model_selection() {
+        assert_eq!(APP_SHORT_VERSION.strip_prefix('v'), Some(env!("CARGO_PKG_VERSION")));
+        assert_eq!(PROJECT_URL, "https://github.com/OsirisMedici/BUADive/tree/rook");
         let mut rt = preview_runtime(CompanionState::preview_demo(), (1140., 720.), 1.);
         rt.frame(0.);
         let elements = rt.elements();
@@ -2883,7 +2883,7 @@ mod tests {
             "feedback button ({fb_r:?}) must sit below model selector ({model_r:?})"
         );
         rt.click("sidebar-feedback");
-        assert!(rt.state.toast.as_deref().is_some_and(|t| t.contains("Feedback / Complaints")));
+        assert!(rt.state.toast.as_deref().is_some_and(|t| t.contains("Rook on GitHub")));
     }
 
     #[test]
