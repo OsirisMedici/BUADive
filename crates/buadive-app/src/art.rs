@@ -53,7 +53,7 @@ pub fn light(width: f32, reveal: f32) -> El {
         let mark = Pixmap::decode_png(include_bytes!("../../../assets/cursor.png")).unwrap();
         frame.draw_pixmap(0,0,mark.as_ref(),&tiny_skia::PixmapPaint {
             quality: tiny_skia::FilterQuality::Bicubic,..Default::default()
-        },Transform::from_row(1.6,0.,0.,1.6,640.,132.),None);
+        },Transform::from_row(1.6,0.,0.,1.6,623.2,123.2),None);
         pixels(frame)
     });
     el().size(width * (0.6 + 0.4 * reveal), width / 3.5).pixels(picture).opacity(reveal)

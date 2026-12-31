@@ -1821,12 +1821,10 @@ fn paint_shell(motion: NotchMotion, scale: f32) -> Option<Pixmap> {
     // Keep the mark centered during the press preview, then lead the content in.
     let progress = reveal(t / 0.48, 0.13);
     let size = (17. + t) * scale;
-    // The arrow is heavier on the right. Align its brightness centroid (x ≈ 46.6)
-    // horizontally and its visible bounds (y = 42) vertically in the 96×96 asset.
+    // The radio’s brightness center is 1.6 pixels left of center in the 96px tile.
     let lift = motion.lift.value;
-    let idle_x = w * 0.5 - scale * (1. - lift) + size * (1.4 / 96.) * lift;
-    let idle_y = (motion.header_y() - 1.5) * scale * (1. - lift)
-        + (h * 0.5 + size * (6. / 96.)) * lift;
+    let idle_x = w * 0.5 + size * (1.6 / 96.);
+    let idle_y = motion.header_y() * scale * (1. - lift) + h * 0.5 * lift;
     let cx = idle_x * (1. - progress) + (22. + 2. * detail) * scale * progress;
     let cy = idle_y * (1. - progress) + motion.header_y() * scale * progress;
     let mut stamp = |logo: &Pixmap, opacity: f32| {

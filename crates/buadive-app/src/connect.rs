@@ -63,7 +63,7 @@ impl McpClient {
     }
 }
 
-/// Inserts or updates `mcpServers.buadive` inside a client JSON config file cleanly
+/// Inserts or updates `mcpServers.rook` inside a client JSON config file cleanly
 /// (strips any UTF-8 BOM, preserves all existing keys, writes atomically via temp file + rename).
 pub fn upsert_mcp_config(path: &Path, exe_path: &Path, dry_run: bool) -> Result<String> {
     let mut root: Value = if path.is_file() {
@@ -91,7 +91,7 @@ pub fn upsert_mcp_config(path: &Path, exe_path: &Path, dry_run: bool) -> Result<
         .ok_or_else(|| anyhow!("'mcpServers' in {} is not a JSON object", path.display()))?;
 
     servers_obj.insert(
-        "buadive".to_string(),
+        "rook".to_string(),
         json!({
             "command": exe_path.to_string_lossy(),
             "args": ["mcp"]
@@ -116,15 +116,15 @@ fn connect_codex(exe: &Path, dry_run: bool) -> Result<()> {
     let codex = buadive_providers::resolve_executable("codex")
         .ok_or_else(|| anyhow!("Codex CLI not found. Install it, then run `buadive connect codex`"))?;
     // `mcp get` fails the same way for a missing entry and an unreadable config, the list does not.
-    if codex_has_buadive(&run_codex(&codex, &["mcp", "list", "--json"])?, &exe)? {
+    if codex_has_rook(&run_codex(&codex, &["mcp", "list", "--json"])?, &exe)? {
         println!("Codex is already connected");
         return Ok(());
     }
     if dry_run {
-        println!("[dry-run] Would run: codex mcp add buadive -- \"{exe}\" mcp\n");
+        println!("[dry-run] Would run: codex mcp add rook -- \"{exe}\" mcp\n");
         return Ok(());
     }
-    run_codex(&codex, &["mcp", "add", "buadive", "--", &exe, "mcp"])?;
+    run_codex(&codex, &["mcp", "add", "rook", "--", &exe, "mcp"])?;
     println!("Connected Codex (command: {exe} mcp)");
     Ok(())
 }
@@ -138,9 +138,9 @@ fn run_codex(codex: &Path, args: &[&str]) -> Result<Vec<u8>> {
     Ok(output.stdout)
 }
 
-/// Reads `codex mcp list --json`. Only a readable list without `buadive` counts as not connected,
+/// Reads `codex mcp list --json`. Only a readable list without `rook` counts as not connected,
 /// because `codex mcp add` replaces an existing entry with all its settings.
-fn codex_has_buadive(list: &[u8], exe: &str) -> Result<bool> {
+fn codex_has_rook(list: &[u8], exe: &str) -> Result<bool> {
     #[derive(serde::Deserialize)]
     struct Server {
         name: String,
@@ -149,7 +149,7 @@ fn codex_has_buadive(list: &[u8], exe: &str) -> Result<bool> {
     }
     let servers: Vec<Server> = serde_json::from_slice(list)
         .context("Could not read the answer of `codex mcp list --json`, so nothing was changed")?;
-    let Some(server) = servers.into_iter().find(|server| server.name == "buadive") else {
+    let Some(server) = servers.into_iter().find(|server| server.name == "rook") else {
         return Ok(false);
     };
     if server.enabled != Some(false)
@@ -159,8 +159,8 @@ fn codex_has_buadive(list: &[u8], exe: &str) -> Result<bool> {
         return Ok(true);
     }
     Err(anyhow!(
-        "Codex already has a `buadive` entry that is disabled or starts something else, so nothing was changed. \
-         See it with `codex mcp get buadive --json`. To replace it, run `codex mcp remove buadive` and connect again"
+        "Codex already has a `rook` entry that is disabled or starts something else, so nothing was changed. \
+         See it with `codex mcp get rook --json`. To replace it, run `codex mcp remove rook` and connect again"
     ))
 }
 
@@ -212,12 +212,12 @@ mod tests {
         let list = |enabled: bool, transport: Value| {
             json!([
                 {"name": "other", "enabled": true, "transport": {"type": "stdio", "command": "node", "args": []}},
-                {"name": "buadive", "enabled": enabled, "transport": transport},
+                {"name": "rook", "enabled": enabled, "transport": transport},
             ])
             .to_string()
         };
         let ours = json!({"type": "stdio", "command": exe, "args": ["mcp"], "env": {"A": "b"}});
-        let missing = json!([{"name": "other", "enabled": true, "transport": {"command": exe, "args": ["mcp"]}}]);
+        let missing = json!([{"name": "buadive", "enabled": true, "transport": {"command": exe, "args": ["mcp"]}}]);
 
         let cases = [
             ("no servers", "[]".to_string(), Some(false)),
@@ -234,36 +234,36 @@ mod tests {
             ("server without a name", json!([{"enabled": true, "transport": {}}]).to_string(), None),
         ];
         for (case, answer, expected) in cases {
-            assert_eq!(codex_has_buadive(answer.as_bytes(), exe).ok(), expected, "{case}");
+            assert_eq!(codex_has_rook(answer.as_bytes(), exe).ok(), expected, "{case}");
         }
     }
 
     #[test]
-    fn upserts_buadive_mcp_preserving_existing_servers_and_stripping_utf8_bom() {
+    fn upserts_rook_mcp_preserving_existing_servers_and_stripping_utf8_bom() {
         let dir = std::env::temp_dir().join(format!("bua-connect-{}", std::process::id()));
         let cfg = McpClient::Cursor.json_config_in(&dir).unwrap();
         std::fs::create_dir_all(cfg.parent().unwrap()).unwrap();
         // Seed with UTF-8 BOM and an existing MCP server
         std::fs::write(
             &cfg,
-            "\u{feff}{\"theme\":\"dark\",\"mcpServers\":{\"other\":{\"command\":\"node\"}}}",
+            "\u{feff}{\"theme\":\"dark\",\"mcpServers\":{\"buadive\":{\"command\":\"original\"}}}",
         )
         .unwrap();
 
         let exe = PathBuf::from(r"C:\Program Files\Rook\buadive.exe");
         // Dry-run leaves disk untouched
         let dry = upsert_mcp_config(&cfg, &exe, true).unwrap();
-        assert!(dry.contains("\"buadive\""));
+        assert!(dry.contains("\"rook\""));
         let disk_before = std::fs::read_to_string(&cfg).unwrap();
-        assert!(!disk_before.contains("\"buadive\""));
+        assert!(!disk_before.contains("\"rook\""));
 
-        // Real write updates atomically and preserves `theme` and `other`
+        // Real write updates atomically and preserves `theme` and `buadive`
         upsert_mcp_config(&cfg, &exe, false).unwrap();
         let written: Value =
             serde_json::from_str(&std::fs::read_to_string(&cfg).unwrap()).unwrap();
         assert_eq!(written["theme"], "dark");
-        assert_eq!(written["mcpServers"]["other"]["command"], "node");
-        assert_eq!(written["mcpServers"]["buadive"]["args"], json!(["mcp"]));
+        assert_eq!(written["mcpServers"]["buadive"]["command"], "original");
+        assert_eq!(written["mcpServers"]["rook"]["args"], json!(["mcp"]));
 
         let _ = std::fs::remove_dir_all(dir);
     }

@@ -101,7 +101,7 @@ pub fn handle_protocol_message(msg: &Value) -> Result<Option<Value>, (Value, Str
                 "protocolVersion": MCP_PROTOCOL_VERSION,
                 "capabilities": { "tools": { "listChanged": false } },
                 "serverInfo": {
-                    "name": "buadive",
+                    "name": "rook",
                     "version": env!("CARGO_PKG_VERSION")
                 }
             }),
@@ -553,7 +553,7 @@ pub async fn run_http_server(bind_addr: &str) -> Result<()> {
                     Err((code, err_body)) => (code, err_body),
                     Ok(()) if req.method == "GET" && (req.path == "/health" || req.path == "/") => (
                         "200 OK",
-                        json!({"ok": true, "server": "buadive", "version": env!("CARGO_PKG_VERSION"), "endpoint": "/mcp"}).to_string(),
+                        json!({"ok": true, "server": "rook", "version": env!("CARGO_PKG_VERSION"), "endpoint": "/mcp"}).to_string(),
                     ),
                     Ok(()) if req.method == "POST" && (req.path == "/mcp" || req.path == "/") => {
                         match serde_json::from_slice::<Value>(&req.body) {
@@ -603,7 +603,7 @@ mod tests {
         let init = json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{}});
         let resp = handle_protocol_message(&init).unwrap().unwrap();
         assert_eq!(resp["id"], 1);
-        assert_eq!(resp["result"]["serverInfo"]["name"], "buadive");
+        assert_eq!(resp["result"]["serverInfo"]["name"], "rook");
         assert_eq!(resp["result"]["protocolVersion"], MCP_PROTOCOL_VERSION);
 
         let notif = json!({"jsonrpc":"2.0","method":"notifications/initialized"});

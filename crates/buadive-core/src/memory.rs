@@ -50,7 +50,7 @@ impl MemoryStore {
         let root = crate::AppConfig::config_path()
             .parent()
             .map(|p| p.join("memory"))
-            .unwrap_or_else(|| std::env::temp_dir().join("buadive-memory"));
+            .unwrap_or_else(|| std::env::temp_dir().join("rook-memory"));
         let store = Self { root };
         let _ = store.ensure_initialized();
         store
@@ -454,7 +454,7 @@ impl MemoryStore {
             let blocks = split_markdown_blocks(&scratch);
             let mut active: Vec<String> = blocks
                 .into_iter()
-                .filter(|(h, b)| !h.starts_with("# BUADive") && !b.trim().is_empty())
+                .filter(|(h, b)| !matches!(h.trim(), "# Rook Working Scratchpad" | "# BUADive Working Scratchpad") && !b.trim().is_empty())
                 .rev()
                 .take(4)
                 .map(|(h, b)| {
@@ -832,7 +832,7 @@ mod tests {
             "Main: (39) lofi music - YouTube",
             "Dia.exe",
         );
-        store.record_visit(None, "Rook", "Rook", "buadive.exe");
+        store.record_visit(None, "Rook", "Rook", "Rook");
 
         let yt_tabs = store.lookup_recent_tab_titles("youtube");
         assert!(yt_tabs.iter().any(|t| t == "(39) lofi music"));
